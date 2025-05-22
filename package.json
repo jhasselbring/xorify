@@ -1,0 +1,24 @@
+{
+  "name": "@tb.p/xorify",
+  "version": "1.0.0",
+  "description": "A simple file obfuscation tool using XOR encryption",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "xorify": "dist/bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
+  "keywords": ["encryption", "xor", "obfuscation", "cli"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
