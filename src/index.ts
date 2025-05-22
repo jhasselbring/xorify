@@ -19,7 +19,6 @@ function xorBuffer(buffer: Buffer, key: Buffer): Buffer {
 // Obfuscate or de-obfuscate a file
 function xorFile(inputPath: string, outputPath: string, password: string): Promise<void> {
     return new Promise((resolve, reject) => {
-        console.log(`[xorFile] Initializing for ${inputPath} -> ${outputPath}`);
         const key = getKeyFromPassword(password);
         const inputStream = fs.createReadStream(inputPath);
         const outputStream = fs.createWriteStream(outputPath);
@@ -41,10 +40,8 @@ function xorFile(inputPath: string, outputPath: string, password: string): Promi
         });
 
         inputStream.on('end', () => {
-            console.log(`[xorFile] Input stream ended for ${inputPath}. Total data events: ${dataEvents}. Ending output stream for ${outputPath}.`);
             // The callback to outputStream.end() is invoked after the 'finish' event is emitted.
             outputStream.end(() => {
-                console.log(`[xorFile] Output stream finished and closed for ${outputPath}. Resolving promise.`);
                 resolve();
             });
         });
