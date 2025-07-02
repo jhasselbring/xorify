@@ -53,19 +53,13 @@ program
             // Always process to a temporary file first
             await xorFile(file, tempOutputFile, password);
 
-            // If the final output is different from the input, and the input should be kept
-            if (keep && file !== finalOutputFile) {
-                // Just rename the temp file to the final output
+            // If the final output is different from the input
+            if (file !== finalOutputFile) {
                 fs.renameSync(tempOutputFile, finalOutputFile);
-            } 
-            // If the final output is different from the input, and the input should not be kept
-            else if (!keep && file !== finalOutputFile) {
-                // Rename the temp file to the final output
-                fs.renameSync(tempOutputFile, finalOutputFile);
-                fs.unlinkSync(file);
-            }
-            // If the final output is the same as the input (in-place processing)
-            else { // file === finalOutputFile
+                if (!keep) {
+                    fs.unlinkSync(file);
+                }
+            } else { // file === finalOutputFile (in-place processing)
                 // Delete the original and rename the temp file to the original name
                 fs.unlinkSync(file);
                 fs.renameSync(tempOutputFile, file);
