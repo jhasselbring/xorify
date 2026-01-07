@@ -5,7 +5,8 @@ A simple CLI tool for file obfuscation using XOR encryption.
 ## Features
 
 - Encrypt (lock) or decrypt (unlock) files using a password.
-- Optionally keep the original file or replace it in-place.
+- By default, keeps the original file (non-destructive).
+- Use `--delete` / `-d` for destructive in-place replacement or to delete the source file after producing the output.
 - Simple, fast, and cross-platform.
 
 ## Installation
@@ -29,7 +30,8 @@ xorify <file> -p <password> [options]
 - `-p, --password <string>`: Password for encryption/decryption (required).
 - `-l, --lock`: Lock (encrypt) the file.
 - `-u, --unlock`: Unlock (decrypt) the file.
-- `-k, --keep`: Keep the original file (otherwise, it will be replaced).
+- `-d, --delete`: Delete/replace the original file (destructive).
+- `-k, --keep`: Keep the original file (deprecated; this is now the default).
 
 ### Examples
 
@@ -37,17 +39,17 @@ xorify <file> -p <password> [options]
 ```sh
 xorify secret.txt -l -p mypassword
 ```
-This will create `secret.x.txt` (encrypted) and remove the original unless `--keep` is used.
+This will create `secret.x.txt` (encrypted) and keep the original by default.
 
 **Decrypt a file:**
 ```sh
 xorify secret.x.txt -u -p mypassword
 ```
-This will restore the original file name and remove the encrypted one unless `--keep` is used.
+This will restore `secret.txt` and keep `secret.x.txt` by default.
 
-**Keep the original file:**
+**Destructive behavior (delete/replace the original):**
 ```sh
-xorify secret.txt -l -p mypassword --keep
+xorify secret.txt -l -p mypassword --delete
 ```
 
 ## How it works
