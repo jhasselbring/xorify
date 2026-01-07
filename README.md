@@ -31,7 +31,6 @@ xorify <file> -p <password> [options]
 - `-l, --lock`: Lock (encrypt) the file.
 - `-u, --unlock`: Unlock (decrypt) the file.
 - `-d, --delete`: Delete/replace the original file (destructive).
-- `-k, --keep`: Keep the original file (deprecated; this is now the default).
 
 ### Examples
 

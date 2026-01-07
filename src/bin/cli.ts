@@ -3,13 +3,11 @@
 import { program } from 'commander';
 import { xorFile } from '..'; // Adjusted import path if index.ts is in src/
 import * as fs from 'fs';
-import * as path from 'path'; // Import path for basename
 
 interface ProgramOptions {
     password: string;
     lock?: boolean;
     unlock?: boolean;
-    keep?: boolean;
     delete?: boolean;
 }
 
@@ -48,25 +46,18 @@ program
     .argument('<file>', 'File to process. This is the first argument and is required.')
     .option('-l, --lock', 'Lock (encrypt) mode')
     .option('-u, --unlock', 'Unlock (decrypt) mode')
-    .option('-k, --keep', 'Keep the original file (deprecated: now the default behavior)')
     .option('-d, --delete', 'Delete/replace the original file (required for destructive behavior)')
     .requiredOption('-p, --password <string>', 'Password for encryption/decryption')
     .action(async (file: string, options: ProgramOptions) => {
         const { password, lock, unlock } = options;
-        const keep = options.keep ?? true;
         const del = options.delete ?? false;
 
         if (lock && unlock) {
             console.error('[CLI] Error: --lock and --unlock are mutually exclusive.');
             process.exit(1);
         }
-        if (del && keep) {
-            // keep is now default, so this mostly means the user explicitly passed both flags
-            console.error('[CLI] Error: --delete and --keep are mutually exclusive.');
-            process.exit(1);
-        }
 
-        console.log(`[XORIFY] ${file} lock=${!!lock}, unlock=${!!unlock}, keep=${!!keep}, delete=${!!del}`);
+        console.log(`[XORIFY] ${file} lock=${!!lock}, unlock=${!!unlock}, delete=${!!del}`);
 
         // Generate a temporary output file name
         const tempOutputFile = `${file}.tmp_xorify`;
